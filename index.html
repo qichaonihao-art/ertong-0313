@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>儿童识字小报生成器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>儿童识字小报生成器</h1>
+
+    <div class="form-section">
+      <div class="form-group">
+        <label for="theme-select">选择主题</label>
+        <select id="theme-select">
+          <option value="">-- 请选择主题 --</option>
+          <option value="超市">超市</option>
+          <option value="医院">医院</option>
+          <option value="公园">公园</option>
+          <option value="学校">学校</option>
+          <option value="厨房">厨房</option>
+          <option value="动物园">动物园</option>
+          <option value="自定义">自定义主题...</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="custom-theme-group" style="display:none">
+        <label for="custom-theme">自定义主题/场景</label>
+        <input type="text" id="custom-theme" placeholder="如：图书馆、消防站">
+      </div>
+
+      <div class="form-group">
+        <label for="title-input">小报大标题</label>
+        <input type="text" id="title-input" placeholder="如：《走进超市》">
+      </div>
+
+      <div class="form-group">
+        <label for="api-key">kie.ai API Key</label>
+        <input type="password" id="api-key" placeholder="Bearer Token">
+      </div>
+
+      <div class="form-group">
+        <label>分辨率</label>
+        <div class="radio-group">
+          <label><input type="radio" name="resolution" value="1K"> 1K（快）</label>
+          <label><input type="radio" name="resolution" value="2K" checked> 2K（推荐）</label>
+          <label><input type="radio" name="resolution" value="4K"> 4K（慢）</label>
+        </div>
+      </div>
+
+      <button id="generate-btn" class="btn-primary">生成小报</button>
+    </div>
+
+    <div class="prompt-preview" id="prompt-preview" style="display:none">
+      <h3>生成的提示词</h3>
+      <pre id="prompt-text"></pre>
+    </div>
+
+    <div class="status-section" id="status-section" style="display:none">
+      <div class="status-bar">
+        <span id="status-text">正在提交任务...</span>
+        <span id="task-id-display"></span>
+      </div>
+      <div class="progress-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="result-section" id="result-section" style="display:none">
+      <h3>生成结果</h3>
+      <img id="result-image" src="" alt="生成的识字小报">
+      <div class="result-actions">
+        <a id="download-link" href="" download="识字小报.png" class="btn-secondary">下载图片</a>
+        <button id="regenerate-btn" class="btn-secondary">重新生成</button>
+      </div>
+    </div>
+
+    <div class="error-section" id="error-section" style="display:none">
+      <p id="error-text"></p>
+    </div>
+  </div>
+
+  <script src="vocab.js"></script>
+  <script src="prompt.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
